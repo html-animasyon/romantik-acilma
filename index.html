@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flört Zarfı 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #8e7cc3 0%, #a4b8ff 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .zarf-kapsayici {
+      position: relative;
+      width: 340px;
+      height: 240px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .zarf-arka, .zarf-on {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #b0a6d8 0%, #c4d0ff 100%);
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(140, 140, 255, 0.25);
+      z-index: 1;
+    }
+
+    .zarf-kapak {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #7e75bc;
+      border-radius: 12px 12px 0 0;
+      transform-origin: top;
+      z-index: 2;
+      transition: transform 1.2s ease-in-out, opacity 0.6s ease-in-out;
+    }
+
+    .zarf-kapak.acildi {
+      transform: rotateX(-180deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .muhur {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at center, #6a5acb 60%, #4d3d91 100%);
+      border-radius: 50%;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 60px;
+      box-shadow: 0 0 10px #bdb2ff, inset 0 3px 8px #392b6d;
+      z-index: 10;
+      transition: transform 1s ease, opacity 0.5s ease;
+    }
+
+    .muhur.gitti {
+      transform: scale(0.2) rotate(720deg);
+      opacity: 0;
+    }
+
+    .mektup {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: 280px;
+      padding: 30px 25px;
+      background: #f0f3ff;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: bold;
+      color: #4b3d88;
+      box-shadow: 0 10px 20px rgba(110, 110, 255, 0.3);
+      font-size: 18px;
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .mektup.goster {
+      animation: yukariCik 1.5s forwards ease;
+    }
+
+    @keyframes yukariCik {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-200px);
+      }
+    }
+
+    .ac-yazi {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      color: #372f6b;
+      animation: yanipSön 1.5s infinite alternate;
+    }
+
+    @keyframes yanipSön {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    .kalp-alani {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .kalp {
+      position: absolute;
+      color: #8a66d2;
+      font-size: 24px;
+      animation: ucarKalp 6s linear infinite;
+      filter: drop-shadow(0 0 3px #b9a8ff);
+    }
+
+    @keyframes ucarKalp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* 🔧 Mobil uyum ayarları */
+    @media (max-width: 400px) {
+      .zarf-kapsayici {
+        width: 280px;
+        height: 200px;
+      }
+
+      .mektup {
+        width: 230px;
+        padding: 20px 15px;
+        font-size: 16px;
+      }
+
+      .muhur {
+        top: 75px;
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+        line-height: 50px;
+      }
+
+      .ac-yazi {
+        font-size: 18px;
+      }
+
+      @keyframes yukariCik {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(0);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(-210px);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="zarf-kapsayici" onclick="zarfAc()">
+    <div class="zarf-arka"></div>
+    <div class="zarf-on"></div>
+    <div class="zarf-kapak" id="kapak"></div>
+    <div class="muhur" id="muhur">N</div>
+    <div class="mektup" id="mektup"></div>
+    <div class="ac-yazi" id="acText">Zarfı Aç</div>
+  </div>
+
+  <div class="kalp-alani" id="kalpler"></div>
+  <audio id="muzik" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+  <script>
+    const cumleler = [
+      "Seninle başlasın istiyorummm Geriye sadece ‘evet’in eksik",
+      
+    ];
+
+    let acildi = false;
+    function zarfAc() {
+      if (acildi) return;
+      acildi = true;
+
+      document.getElementById("kapak").classList.add("acildi");
+      document.getElementById("muhur").classList.add("gitti");
+      document.getElementById("acText").style.display = "none";
+      document.getElementById("muzik").play();
+
+      const rastgele = cumleler[Math.floor(Math.random() * cumleler.length)];
+      const mektup = document.getElementById("mektup");
+      mektup.innerHTML = rastgele;
+      mektup.classList.add("goster");
+
+      const kalpler = document.getElementById("kalpler");
+      for (let i = 0; i < 35; i++) {
+        const k = document.createElement("div");
+        k.className = "kalp";
+        k.innerHTML = "❤";
+        k.style.left = Math.random() * 100 + "vw";
+        k.style.fontSize = (Math.random() * 22 + 18) + "px";
+        k.style.animationDuration = (Math.random() * 4 + 3) + "s";
+        kalpler.appendChild(k);
+      }
+    }
+  </script>
+</body>
+</html>
